@@ -27,7 +27,7 @@
             background: white;
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0, 120, 200, 0.1);
-            padding: 50px;
+            padding: 50px 50px 110px;
             min-height: 600px;
             position: relative;
         }
@@ -147,6 +147,12 @@
             overflow-x: auto;
         }
 
+        .code-box.prompt-full {
+            white-space: pre-wrap;
+            max-height: 520px;
+            overflow-y: auto;
+        }
+
         .navigation {
             position: absolute;
             bottom: 30px;
@@ -263,6 +269,70 @@
         .mitem b { display: block; color: #0078d4; margin-bottom: 2px; }
         .mcol.no .mitem b { color: #d62d1a; }
 
+
+        /* --- Разширена секция: Видове машинно обучение --- */
+        .ml-slide h2 { margin-bottom: 18px; }
+        .ml-kicker {
+            display: inline-block; color: #0078d4; background: #eaf6ff;
+            border-radius: 20px; padding: 6px 12px; font-size: .82em;
+            font-weight: 700; margin-bottom: 12px;
+        }
+        .ml-lead { font-size: 1.12em; color: #445; line-height: 1.6; margin-bottom: 18px; }
+        .ml-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+        .ml-card {
+            background: #f7fbff; border: 1px solid #dceefa; border-radius: 10px;
+            padding: 17px; min-width: 0;
+        }
+        .ml-card h3 { margin: 0 0 8px; font-size: 1.12em; color: #006fbd; }
+        .ml-card p { margin: 0; font-size: .98em; line-height: 1.5; }
+        .ml-card .ml-tag { display: inline-block; font-size: .78em; font-weight: 700; color: #42627a; margin-bottom: 7px; text-transform: uppercase; letter-spacing: .04em; }
+        .ml-flow { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; align-items: stretch; margin: 18px 0; }
+        .ml-step {
+            background: #f3f9fe; border: 1px solid #d8eaf8; border-radius: 9px;
+            padding: 12px 8px; text-align: center; display: flex; flex-direction: column;
+            justify-content: center; min-height: 94px; position: relative;
+        }
+        .ml-step strong { color: #006fbd; font-size: .94em; }
+        .ml-step span { color: #566; font-size: .82em; line-height: 1.35; margin-top: 5px; }
+        .ml-step:not(:last-child)::after {
+            content: "→"; position: absolute; right: -12px; top: 38%;
+            color: #0078d4; font-weight: 800; z-index: 1; font-size: 1.1em;
+        }
+        .ml-hr {
+            border-left: 5px solid #0078d4; background: #eef7ff; border-radius: 8px;
+            padding: 15px 18px; margin: 18px 0;
+        }
+        .ml-hr h3 { margin: 0 0 7px; color: #006fbd; font-size: 1.08em; }
+        .ml-hr p { margin: 0; font-size: .98em; }
+        .ml-callout {
+            background: #fff8e8; border: 1px solid #f4dfae; border-radius: 8px;
+            padding: 12px 15px; color: #604b20; margin: 14px 0; font-size: .93em; line-height: 1.5;
+        }
+        .ml-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .9em; }
+        .ml-table th { background: #eaf6ff; color: #006fbd; text-align: left; }
+        .ml-table th, .ml-table td { border-bottom: 1px solid #dceefa; padding: 9px 10px; }
+        .ml-table td { color: #344; }
+        .ml-visual {
+            background: linear-gradient(135deg, #f7fbff, #edf7ff); border: 1px solid #dceefa;
+            border-radius: 10px; padding: 12px; margin: 14px 0;
+        }
+        .ml-visual svg { display: block; width: 100%; height: auto; max-height: 230px; }
+        .ml-caption { text-align: center; color: #667; font-size: .82em; margin-top: 5px; }
+        .ml-pill { display: inline-block; padding: 4px 9px; border-radius: 15px; background: #e5f3ff; color: #006fbd; font-size: .8em; font-weight: 700; margin: 2px 3px 2px 0; }
+        .ml-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+        .ml-summary > div { border: 1px solid #dceefa; border-radius: 8px; padding: 12px; background: #fbfdff; }
+        .ml-summary b { display: block; color: #006fbd; margin-bottom: 4px; }
+        .ml-summary span { display: block; color: #556; font-size: .9em; line-height: 1.4; }
+        .ml-equation { text-align: center; font-weight: 700; color: #006fbd; padding: 10px; background: #edf7ff; border-radius: 8px; margin: 12px 0; }
+        @media (max-width: 768px) {
+            .ml-grid, .ml-summary { grid-template-columns: 1fr; }
+            .ml-flow { grid-template-columns: 1fr; }
+            .ml-step { min-height: 0; padding: 10px; }
+            .ml-step:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -16px; transform: translateX(50%); }
+            .ml-table { font-size: .78em; }
+            .ml-table th, .ml-table td { padding: 7px 5px; }
+        }
+
         @media (max-width: 768px) {
             .container {
                 padding: 30px 20px 80px 20px;
@@ -357,31 +427,237 @@
             </ul>
         </div>
 
-        <!-- Slide — Видове обучение -->
-        <div class="slide">
-            <h2>Видове машинно обучение (Machine Learning)</h2>
-            <ul>
-                <li>
-                    <span class="term">Deep Learning (Дълбоко обучение)</span>
-                    Подвид на машинното обучение, използващ многослойни невронни мрежи за обработка на големи обеми данни.<br>
-                    <span class="example">Пример:</span> автономни автомобили.
-                </li>
-                <li>
-                    <span class="term">Supervised Learning (Обучение с учител)</span>
-                    Метод, при който моделът се обучава с входни данни и известни изходи (етикети), за да предсказва правилния резултат за нови данни.<br>
-                    <span class="example">Пример:</span> разпознаване на котки и кучета по снимки.
-                </li>
-                <li>
-                    <span class="term">Unsupervised Learning (Обучение без учител)</span>
-                    Метод, при който моделът намира структури и групи в данните без предоставени етикети.<br>
-                    <span class="example">Пример:</span> групиране на клиенти според потребителското поведение.
-                </li>
-                <li>
-                    <span class="term">Reinforcement Learning (Обучение чрез подсилване)</span>
-                    Машината се учи чрез проба-грешка и получаване на награди или наказания, за да максимизира желан резултат.<br>
-                    <span class="example">Пример:</span> игра на шах от AI, автономни роботи.
-                </li>
-            </ul>
+        <!-- Разширена секция: Видове машинно обучение -->
+        <div class="slide ml-slide">
+            <span class="ml-kicker">ОТ ПРАВИЛА КЪМ НАУЧАВАНЕ</span>
+            <h2>Как машините се научават?</h2>
+            <p class="ml-lead">При традиционното програмиране човекът описва правилата. При машинното обучение даваме на компютъра примери и той открива закономерности, които използва за нови случаи.</p>
+
+            <div class="ml-flow">
+                <div class="ml-step"><strong>Данни</strong><span>Примери от реалния свят</span></div>
+                <div class="ml-step"><strong>Обучение</strong><span>Алгоритъмът търси закономерности</span></div>
+                <div class="ml-step"><strong>Модел</strong><span>Научената математическа зависимост</span></div>
+                <div class="ml-step"><strong>Нови данни</strong><span>Моделът получава непознат случай</span></div>
+                <div class="ml-step"><strong>Резултат</strong><span>Прогноза или открита група</span></div>
+            </div>
+
+            <h3>Три основни начина на обучение</h3>
+            <div class="ml-grid">
+                <div class="ml-card">
+                    <span class="ml-tag">Имаме верни отговори</span>
+                    <h3>Supervised Learning</h3>
+                    <p>Показваме примери заедно с правилния резултат. Моделът се учи да предсказва резултата за нови примери.</p>
+                </div>
+                <div class="ml-card">
+                    <span class="ml-tag">Нямаме готови отговори</span>
+                    <h3>Unsupervised Learning</h3>
+                    <p>Даваме данни без предварителни етикети. Моделът търси сходства, групи и скрити структури.</p>
+                </div>
+                <div class="ml-card">
+                    <span class="ml-tag">Учим се чрез обратна връзка</span>
+                    <h3>Reinforcement Learning</h3>
+                    <p>Моделът предприема действия в дадена среда и получава награда или наказание според резултата.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide ml-slide">
+            <span class="ml-kicker">1 · ОБУЧЕНИЕ С УЧИТЕЛ</span>
+            <h2>Supervised Learning</h2>
+            <p class="ml-lead">Представете си учител, който показва на ученик много примери и всеки път му казва кой е правилният отговор. Така работи обучението с учител.</p>
+
+            <div class="ml-visual">
+                <svg viewBox="0 0 760 205" role="img" aria-label="Обучение с учител: снимки с етикети, модел и предсказание">
+                    <rect x="10" y="12" width="205" height="180" rx="12" fill="#ffffff" stroke="#b9d9f0"/>
+                    <text x="112" y="36" text-anchor="middle" font-size="15" font-weight="bold" fill="#176da8">Примери + отговори</text>
+                    <rect x="28" y="52" width="78" height="54" rx="7" fill="#eaf6ff"/>
+                    <!-- Усмихната cartoon котка -->
+                    <path d="M51 67 L54 53 Q56 48 62 57 Q67 54 72 57 Q78 48 81 53 L84 68" fill="#d98b52" stroke="#a95f35" stroke-width="1.5" stroke-linejoin="round"/>
+                    <circle cx="67" cy="72" r="16" fill="#f6c995" stroke="#a95f35" stroke-width="1.5"/>
+                    <circle cx="61" cy="70" r="2" fill="#49352c"/><circle cx="73" cy="70" r="2" fill="#49352c"/>
+                    <path d="M64 77 Q67 80 70 77 M67 74 L65 76 L69 76 Z" fill="#a95f65" stroke="#a95f65" stroke-width="1"/>
+                    <path d="M56 75 L47 73 M56 78 L47 80 M78 75 L87 73 M78 78 L87 80" stroke="#8d654e" stroke-width="1.2" stroke-linecap="round"/>
+                    <text x="67" y="102" text-anchor="middle" font-size="11" fill="#176da8">Котка</text>
+                    <rect x="120" y="52" width="78" height="54" rx="7" fill="#eaf6ff"/>
+                    <!-- Усмихнато кученце с клепнали уши -->
+                    <path d="M145 64 Q133 52 137 77 Q139 86 149 79 Z M169 64 Q183 52 180 77 Q178 86 168 79 Z" fill="#9b704d" stroke="#765338" stroke-width="1.5"/>
+                    <circle cx="159" cy="73" r="16" fill="#d8ad7d" stroke="#765338" stroke-width="1.5"/>
+                    <circle cx="153" cy="70" r="2" fill="#49352c"/><circle cx="165" cy="70" r="2" fill="#49352c"/>
+                    <ellipse cx="159" cy="78" rx="4" ry="3" fill="#49352c"/><path d="M155 82 Q159 86 163 82" fill="none" stroke="#765338" stroke-width="1.4" stroke-linecap="round"/>
+                    <text x="159" y="97" text-anchor="middle" font-size="11" fill="#176da8">Куче</text>
+                    <text x="112" y="145" text-anchor="middle" font-size="12" fill="#536779">Всеки пример има</text>
+                    <text x="112" y="162" text-anchor="middle" font-size="12" fill="#536779">известен етикет</text>
+                    <path d="M225 102 H285" stroke="#1684c8" stroke-width="3" stroke-linecap="round"/><path d="M276 94 L286 102 L276 110" fill="none" stroke="#1684c8" stroke-width="3"/>
+                    <rect x="295" y="42" width="170" height="120" rx="12" fill="#e8f5ff" stroke="#8dc5e9"/>
+                    <text x="380" y="83" text-anchor="middle" font-size="16" font-weight="bold" fill="#176da8">Модел</text>
+                    <text x="380" y="106" text-anchor="middle" font-size="12" fill="#536779">сравнява отговорите</text>
+                    <text x="380" y="124" text-anchor="middle" font-size="12" fill="#536779">и намалява грешката</text>
+                    <path d="M475 102 H535" stroke="#1684c8" stroke-width="3" stroke-linecap="round"/><path d="M526 94 L536 102 L526 110" fill="none" stroke="#1684c8" stroke-width="3"/>
+                    <rect x="545" y="52" width="205" height="100" rx="12" fill="#eef9f1" stroke="#a8d9b6"/>
+                    <text x="647" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#277343">Нова снимка</text>
+                    <text x="647" y="109" text-anchor="middle" font-size="19" font-weight="bold" fill="#277343">→ Котка</text>
+                    <text x="647" y="132" text-anchor="middle" font-size="11" fill="#536779">Моделът прави прогноза</text>
+                </svg>
+                <div class="ml-caption">Схематичен пример: моделът се учи от снимки, към които вече има правилни етикети.</div>
+            </div>
+
+            <div class="ml-grid">
+                <div class="ml-card">
+                    <h3>Как протича обучението?</h3>
+                    <p>1. Подаваме пример с известен отговор.<br>2. Моделът прави предположение.<br>3. Сравняваме го с верния отговор.<br>4. Изчисляваме грешката и коригираме параметрите.<br>5. Повтаряме с много примери.</p>
+                </div>
+                <div class="ml-card">
+                    <h3>Какво може да предсказва?</h3>
+                    <p><span class="ml-pill">Клас</span> Например „спам“ или „не е спам“.<br><span class="ml-pill">Число</span> Например прогнозно време за изпълнение на задача.</p>
+                </div>
+            </div>
+
+            <div class="ml-hr">
+                <h3>Приложение в HR: сортиране на запитвания</h3>
+                <p>Моделът се обучава върху стари HR заявки, категоризирани от служители като „отпуск“, „заплата“, „придобивки“ или „обучение“. Когато пристигне ново запитване, той предлага най-вероятната категория и насочва заявката към правилния екип.</p>
+            </div>
+            <div class="ml-callout"><strong>Запомнете:</strong> Supervised Learning = данни + известни правилни отговори. Моделът се учи да предсказва етикета или стойността за нови данни.</div>
+        </div>
+
+        <div class="slide ml-slide">
+            <span class="ml-kicker">2 · ОБУЧЕНИЕ БЕЗ УЧИТЕЛ</span>
+            <h2>Unsupervised Learning</h2>
+            <p class="ml-lead">Този път не даваме на алгоритъма готови категории. Подаваме му данните и го оставяме да открие кои обекти си приличат.</p>
+
+            <div class="ml-visual">
+                <svg viewBox="0 0 760 245" role="img" aria-label="Три групи от сходни точки">
+                    <rect x="8" y="8" width="744" height="225" rx="12" fill="#fff" stroke="#d7eaf7"/>
+                    <path d="M55 195 V35 M55 195 H710" stroke="#9bb6c9" stroke-width="2"/>
+                    <g fill="#1684c8">
+                        <circle cx="125" cy="145" r="7"/><circle cx="155" cy="125" r="7"/><circle cx="178" cy="157" r="7"/><circle cx="196" cy="132" r="7"/><circle cx="143" cy="175" r="7"/><circle cx="112" cy="166" r="7"/>
+                    </g>
+                    <g fill="#e39a35">
+                        <circle cx="350" cy="83" r="7"/><circle cx="380" cy="105" r="7"/><circle cx="411" cy="74" r="7"/><circle cx="430" cy="111" r="7"/><circle cx="365" cy="126" r="7"/><circle cx="405" cy="137" r="7"/>
+                    </g>
+                    <g fill="#37a66a">
+                        <circle cx="580" cy="155" r="7"/><circle cx="610" cy="130" r="7"/><circle cx="640" cy="163" r="7"/><circle cx="665" cy="139" r="7"/><circle cx="625" cy="185" r="7"/><circle cx="570" cy="184" r="7"/>
+                    </g>
+                    <text x="155" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#176da8">Група 1</text>
+                    <text x="390" y="53" text-anchor="middle" font-size="13" font-weight="bold" fill="#a96b17">Група 2</text>
+                    <text x="620" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#277343">Група 3</text>
+                </svg>
+                <div class="ml-caption">Алгоритъмът открива три групи според сходството между обектите. Той не знае предварително как да ги наречем.</div>
+            </div>
+
+            <div class="ml-grid">
+                <div class="ml-card">
+                    <h3>Какво прави алгоритъмът?</h3>
+                    <p>Сравнява характеристиките на обектите, измерва сходството между тях и групира тези, които си приличат. Този процес се нарича <strong>клъстеризация (clustering)</strong>.</p>
+                </div>
+                <div class="ml-card">
+                    <h3>Какво НЕ знае алгоритъмът?</h3>
+                    <p>Не знае дали групата е „млади специалисти“, „експерти“ или „бъдещи мениджъри“. Той открива математически групи; човекът трябва да ги интерпретира.</p>
+                </div>
+            </div>
+
+            <div class="ml-hr">
+                <h3>Приложение в HR: планиране на обучения</h3>
+                <p>HR екипът анализира уменията и обученията на служителите. Алгоритъмът може да открие групи със сходни профили – например служители с добри технически умения, но нужда от развитие на комуникацията. На тази основа екипът може да предложи по-подходящи обучителни програми.</p>
+            </div>
+            <div class="ml-callout"><strong>Запомнете:</strong> Unsupervised Learning = данни без предварително зададени етикети. Моделът открива структури и сходства, които може да не са очевидни за нас.</div>
+        </div>
+
+        <div class="slide ml-slide">
+            <span class="ml-kicker">3 · ОБУЧЕНИЕ ЧРЕЗ ПОДСИЛВАНЕ</span>
+            <h2>Reinforcement Learning</h2>
+            <p class="ml-lead">Представете си, че учите робот да премине през лабиринт. Не му давате готов маршрут – той опитва различни действия и разбира кои водят до по-добър резултат.</p>
+
+            <div class="ml-visual">
+                <svg viewBox="0 0 760 220" role="img" aria-label="Робот търси път през лабиринт: опит в задънена улица и успешен маршрут до целта">
+                    <rect x="8" y="8" width="744" height="204" rx="12" fill="#fff" stroke="#d7eaf7"/>
+                    <rect x="85" y="28" width="594" height="144" fill="#f5faff"/>
+                    <path d="M316 100 L316 148 L382 148 L448 148 L448 100" fill="none" stroke="#e0685a" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M67 52 L118 52 L184 52 L250 52 L250 100 L316 100 L382 100 L382 52 L448 52 L514 52 L514 100 L514 148 L580 148 L646 148 L696 148" fill="none" stroke="#25a968" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M85 28 H679 M85 76 H217 M283 76 H349 M415 76 H481 M547 76 H613 M217 124 H283 M349 124 H415 M547 124 H679 M85 172 H679 M85 76 V172 M151 76 V124 M217 124 V172 M283 28 V76 M415 76 V124 M481 76 V172 M547 76 V124 M679 28 V124" fill="none" stroke="#5f8eb0" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="448" cy="100" r="13" fill="#fdecea" stroke="#e0685a" stroke-width="2"/>
+                    <path d="M443 95 L453 105 M453 95 L443 105" stroke="#d14b3c" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="468" y="105" font-size="13" font-weight="bold" fill="#d14b3c">−1</text>
+                    <circle cx="50" cy="52" r="17" fill="#1684c8"/><text x="50" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">R</text>
+                    <text x="50" y="88" text-anchor="middle" font-size="12" fill="#176da8">Робот</text>
+                    <circle cx="715" cy="148" r="19" fill="#37a66a"/><path d="M706 148 L713 155 L725 140" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="715" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#277343">Цел +10</text>
+                    <text x="380" y="202" text-anchor="middle" font-size="12" fill="#536779">Опитва → получава обратна връзка (−1 / +10) → подобрява стратегията</text>
+                </svg>
+                <div class="ml-caption">Опростена илюстрация на агент, който се учи да избира действия в дадена среда.</div>
+            </div>
+
+            <div class="ml-grid">
+                <div class="ml-card">
+                    <h3>Пет важни понятия</h3>
+                    <p><strong>Agent</strong> – обучаваният участник.<br><strong>Environment</strong> – средата.<br><strong>Action</strong> – предприетото действие.<br><strong>Reward</strong> – награда или наказание.<br><strong>Policy</strong> – стратегия за избор на действие.</p>
+                </div>
+                <div class="ml-card">
+                    <h3>Как се учи?</h3>
+                    <p>Агентът наблюдава състоянието на средата, избира действие, получава обратна връзка и коригира стратегията си. Целта е с времето да натрупа възможно най-голяма обща награда.</p>
+                </div>
+            </div>
+
+            <div class="ml-hr">
+                <h3>Приложение в HR: оптимизиране на графици</h3>
+                <p>Система може да изпробва различни варианти за разпределяне на смени. Получава положителна оценка, когато покрива нуждите от персонал и спазва ограниченията за почивка, и отрицателна – при недостиг на хора или несправедливо натоварване. Така може да подобрява предложенията си в симулирана среда.</p>
+            </div>
+            <div class="ml-callout"><strong>Запомнете:</strong> Reinforcement Learning = учене чрез действия и обратна връзка от средата.</div>
+        </div>
+
+        <div class="slide ml-slide">
+            <span class="ml-kicker">4 · МНОГОСЛОЙНИ НЕВРОННИ МРЕЖИ</span>
+            <h2>Deep Learning</h2>
+            <p class="ml-lead">Deep Learning е част от машинното обучение. Използва невронни мрежи с много слоеве, които могат да научават сложни зависимости от големи количества данни.</p>
+
+            <div class="ml-visual">
+                <svg viewBox="0 0 760 250" role="img" aria-label="Невронна мрежа с входен, скрити и изходен слой">
+                    <rect x="8" y="8" width="744" height="234" rx="12" fill="#fff" stroke="#d7eaf7"/>
+                    <g stroke="#a9c8dc" stroke-width="1.7" opacity=".9">
+                        <path d="M95 75 L250 55 M95 75 L250 120 M95 75 L250 185 M95 125 L250 55 M95 125 L250 120 M95 125 L250 185 M95 175 L250 55 M95 175 L250 120 M95 175 L250 185"/>
+                        <path d="M270 55 L420 45 M270 55 L420 100 M270 55 L420 155 M270 55 L420 205 M270 120 L420 45 M270 120 L420 100 M270 120 L420 155 M270 120 L420 205 M270 185 L420 45 M270 185 L420 100 M270 185 L420 155 M270 185 L420 205"/>
+                        <path d="M440 45 L600 95 M440 100 L600 95 M440 155 L600 95 M440 205 L600 95"/>
+                    </g>
+                    <g fill="#d7edfb" stroke="#1684c8" stroke-width="2"><circle cx="95" cy="75" r="13"/><circle cx="95" cy="125" r="13"/><circle cx="95" cy="175" r="13"/></g>
+                    <g fill="#c7e4f7" stroke="#1684c8" stroke-width="2"><circle cx="260" cy="55" r="13"/><circle cx="260" cy="120" r="13"/><circle cx="260" cy="185" r="13"/></g>
+                    <g fill="#c7e4f7" stroke="#1684c8" stroke-width="2"><circle cx="430" cy="45" r="13"/><circle cx="430" cy="100" r="13"/><circle cx="430" cy="155" r="13"/><circle cx="430" cy="205" r="13"/></g>
+                    <circle cx="610" cy="95" r="17" fill="#d9f2df" stroke="#37a66a" stroke-width="2"/>
+                    <g font-size="12" fill="#176da8" text-anchor="middle" font-weight="bold">
+                        <text x="95" y="218">Вход</text><text x="260" y="218">Скрит слой</text><text x="430" y="232">Скрит слой</text><text x="610" y="132">Изход</text>
+                    </g>
+                    <g font-size="11" fill="#536779" text-anchor="middle"><text x="95" y="31">Данни</text><text x="610" y="65">Резултат</text></g>
+                </svg>
+                <div class="ml-caption">Всеки слой преобразува информацията и предава резултата към следващия слой.</div>
+            </div>
+
+            <div class="ml-grid">
+                <div class="ml-card">
+                    <h3>Какво правят слоевете?</h3>
+                    <p><strong>Входен слой:</strong> приема данните.<br><strong>Скрити слоеве:</strong> откриват и комбинират характеристики.<br><strong>Изходен слой:</strong> генерира резултат – например клас, число или вероятност.</p>
+                </div>
+                <div class="ml-card">
+                    <h3>Защо „дълбоко“?</h3>
+                    <p>Защото между входа и изхода има множество обработващи слоеве. По-дълбоките слоеве могат да комбинират по-прости характеристики в по-сложни представяния.</p>
+                </div>
+            </div>
+
+            <div class="ml-hr">
+                <h3>Приложение в HR: обработка на автобиографии</h3>
+                <p>Deep Learning модел може да обработва текст в CV, да извлича умения, образование и предишен опит и да ги подрежда в структуриран формат. Това помага на HR специалиста да намира информация по-бързо, но не трябва автоматично да решава кой кандидат е „добър“ или да отхвърля хора.</p>
+            </div>
+            <div class="ml-callout"><strong>Запомнете:</strong> Deep Learning = машинно обучение чрез многослойни невронни мрежи. Това е тип модел, а не отделна цел на обучение.</div>
+        </div>
+
+        <div class="slide ml-slide">
+            <span class="ml-kicker">ОБОБЩЕНИЕ</span>
+            <h2>Как да ги различаваме?</h2>
+            <p class="ml-lead">Най-лесно е да си зададем въпроса: каква обратна връзка получава моделът по време на обучението?</p>
+
+            <div class="ml-summary">
+                <div><b>Supervised Learning</b><span>Имаме правилни отговори.</span><span class="ml-pill">Пример: категоризиране на HR заявки</span></div>
+                <div><b>Unsupervised Learning</b><span>Нямаме етикети – търсим групи.</span><span class="ml-pill">Пример: групиране по умения</span></div>
+                <div><b>Reinforcement Learning</b><span>Имаме действия и награди.</span><span class="ml-pill">Пример: оптимизиране на графици</span></div>
+                <div><b>Deep Learning</b><span>Използваме многослойни невронни мрежи.</span><span class="ml-pill">Пример: извличане на данни от CV</span></div>
+            </div>
         </div>
 
         <!-- Slide — Интерактивна невронна мрежа (вграден демо) -->
@@ -411,122 +687,153 @@
             </ul>
         </div>
 
-        <!-- Slide 5 -->
+        <!-- Slide — Инструменти: текстови модели -->
         <div class="slide">
-            <h2>Полезни инструменти - Текстови модели</h2>
+            <h2>Полезни инструменти - Текстови модели и универсални асистенти</h2>
+            <p>Инструменти, които всеки HR специалист е добре да познава. Те не са създадени само за HR, но помагат в почти всички ежедневни дейности.</p>
 
             <div class="tool-card">
-                <h4>ChatGPT</h4>
-                <p>Езиков модел, подходящ за създаване на обяви за работа, писане на имейли, извличане на същината от обемни текстове.</p>
+                <h4><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></h4>
+                <p>Създаване на обяви за работа, имейли, длъжностни характеристики, вътрешни политики, анализ на документи и данни.</p>
             </div>
 
             <div class="tool-card">
-                <h4>BgGPT</h4>
-                <p>Първият специализиран български езиков модел.</p>
+                <h4><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></h4>
+                <p>Работа с дълги документи, редактиране на текстове, създаване на процедури и анализ на информация.</p>
             </div>
 
             <div class="tool-card">
-                <h4>Claude</h4>
-                <p>Езиков модел, подходящ за генериране на проекти и задания.</p>
+                <h4><a href="https://gemini.google.com" target="_blank" rel="noopener">Google Gemini</a></h4>
+                <p>Универсален AI асистент с интеграция в Google екосистемата; полезен за работа с документи и изображения.</p>
             </div>
 
             <div class="tool-card">
-                <h4>SecretLaMa</h4>
-                <p>Частен чатбот, при който разговорите никога не напускат личното устройство.</p>
-            </div>
-
-            <div class="tool-card">
-                <h4>Microsoft Copilot</h4>
-                <p>Интеграция с MS Office - обобщаване на имейли и други документи.</p>
+                <h4><a href="https://www.microsoft.com/en-us/microsoft-365/copilot" target="_blank" rel="noopener">Microsoft 365 Copilot</a></h4>
+                <p>Работа с Word, Excel, PowerPoint, Outlook и Teams; обобщаване на имейли и срещи, анализ на таблици и създаване на презентации.</p>
             </div>
         </div>
 
-        <!-- Slide 6 -->
+        <!-- Slide — Инструменти: проучване и документи -->
         <div class="slide">
-            <h2>Полезни инструменти - Изображения и видео</h2>
+            <h2>Полезни инструменти - Проучване и работа с документи</h2>
+            <p>Инструменти, които решават конкретни проблеми при търсене на информация и работа с документи.</p>
+
+            <div class="tool-card">
+                <h4><a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a></h4>
+                <p>Качвате документи, наредби, вътрешни правила или обучения и задавате въпроси по тях. Може да създава резюмета и аудио обзори.</p>
+            </div>
+
+            <div class="tool-card">
+                <h4><a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity</a></h4>
+                <p>Проучване на теми в интернет с посочени източници. Подходящ за проучване на пазара на труда, тенденции и HR практики.</p>
+            </div>
+
+            <div class="tool-card">
+                <h4><a href="https://turboscribe.ai" target="_blank" rel="noopener">TurboScribe</a></h4>
+                <p>Преобразува аудио и видео записи в текст. Полезен за транскрибиране на интервюта, обучения и срещи.</p>
+            </div>
+        </div>
+
+        <!-- Slide — Инструменти: изображения, презентации и видео -->
+        <div class="slide">
+            <h2>Полезни инструменти - Изображения, презентации и видео</h2>
+            <p>Подходящи за създаване на материали за работодателска марка, обяви, обучения и вътрешна комуникация.</p>
 
             <div class="two-columns">
                 <div>
                     <div class="tool-card">
-                        <h4>Bing Image Creator</h4>
-                        <p>Добър в създаването на изображения от текст.</p>
+                        <h4><a href="https://www.canva.com/ai-assistant/" target="_blank" rel="noopener">Canva AI</a></h4>
+                        <p>Създаване на плакати, презентации, публикации за социални мрежи и визуални материали.</p>
                     </div>
                     <div class="tool-card">
-                        <h4>Fotor</h4>
-                        <p>Създава реалистични изображения от текст.</p>
-                    </div>
-                    <div class="tool-card">
-                        <h4>Pictory AI</h4>
-                        <p>Добър в създаването на видео от текст.</p>
+                        <h4><a href="https://firefly.adobe.com" target="_blank" rel="noopener">Adobe Firefly</a></h4>
+                        <p>Генериране и редактиране на изображения и визуални материали.</p>
                     </div>
                 </div>
                 <div>
                     <div class="tool-card">
-                        <h4>Imagine Art</h4>
-                        <p>Създава видео от снимка.</p>
+                        <h4><a href="https://gamma.app" target="_blank" rel="noopener">Gamma</a></h4>
+                        <p>Бързо създаване на презентации и визуално структурирани документи.</p>
                     </div>
                     <div class="tool-card">
-                        <h4>Gemini</h4>
-                        <p>Добър при комбиниране на текст и изображения. Помага при визуализиране на сложни концепции.</p>
-                    </div>
-                    <div class="tool-card">
-                        <h4>Lovable.dev</h4>
-                        <p>Създаване на интерактивни уеб приложения с AI.</p>
+                        <h4><a href="https://deepmind.google/models/veo/" target="_blank" rel="noopener">Google Veo</a></h4>
+                        <p>Генериране на видео чрез текстови инструкции и изображения.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 7 -->
+        <!-- Slide — Инструменти: специализирани HR -->
         <div class="slide">
-            <h2>Полезни инструменти - Специализирани</h2>
+            <h2>Полезни инструменти - Специализирани HR инструменти</h2>
+            <p>AI вече не е само чатбот — той се интегрира директно в HR процесите.</p>
 
-            <div class="tool-card">
-                <h4>Notebook LM</h4>
-                <p>Анализира прикачени документи и създава аудио резюме.</p>
+            <div class="two-columns">
+                <div>
+                    <div class="tool-card">
+                        <h4><a href="https://eightfold.ai" target="_blank" rel="noopener">Eightfold AI</a></h4>
+                        <p>Анализ на уменията, съпоставяне на кандидати с позиции и вътрешна мобилност.</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4><a href="https://www.paradox.ai" target="_blank" rel="noopener">Paradox</a></h4>
+                        <p>AI асистент за подбор — комуникация с кандидати, първоначален скрининг и насрочване на интервюта.</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4><a href="https://www.hirevue.com" target="_blank" rel="noopener">HireVue</a></h4>
+                        <p>Видео интервюта и оценяване на професионални умения.</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4><a href="https://www.metaview.ai" target="_blank" rel="noopener">Metaview</a></h4>
+                        <p>Записване, транскрибиране и обобщаване на интервюта за работа.</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="tool-card">
+                        <h4><a href="https://textio.com" target="_blank" rel="noopener">Textio</a></h4>
+                        <p>Подобряване на обявите за работа и откриване на пристрастен или неподходящ език.</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4><a href="https://leena.ai" target="_blank" rel="noopener">Leena AI</a></h4>
+                        <p>Вътрешен HR асистент, който отговаря на въпроси на служителите относно отпуски, политики и процедури.</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4><a href="https://www.visier.com" target="_blank" rel="noopener">Visier</a></h4>
+                        <p>Анализ на данни за служителите, текучество, тенденции и планиране на работната сила.</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4><a href="https://www.cultureamp.com" target="_blank" rel="noopener">Culture Amp</a></h4>
+                        <p>Анализ на удовлетвореността, ангажираността и обратната връзка от служителите.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="tool-card">
-                <h4>Perplexity</h4>
-                <p>Дава бързи и добре аргументирани отговори на въпроси. Виждат се използваните ресурси.</p>
-            </div>
-
-            <div class="tool-card">
-                <h4>Poe</h4>
-                <p>Платформа, която комбинира различни AI модели, включително ChatGPT и Claude, което я прави удобна за сравняване на различни подходи към един и същ въпрос.</p>
-            </div>
-
-            <div class="tool-card">
-                <h4>TurboScribe</h4>
-                <p>Автоматично транскрибира аудиофайлове, което може да е полезно за правене на бележки.</p>
-            </div>
-
-            <div class="tool-card">
-                <h4>DeepSeek</h4>
-                <p>Може да се използва за намиране на академична информация, статии и ресурси.</p>
-            </div>
+            <p><em>Тези инструменти са представителни примери за различни HR направления, а не класация.</em></p>
         </div>
 
-        <!-- Slide 8 -->
+        <!-- Slide — Инструменти: AI агенти и автоматизация -->
         <div class="slide">
-            <h2>Полезни инструменти - Агенти</h2>
+            <h2>Полезни инструменти - AI агенти и автоматизация</h2>
+            <p>Инструменти, с които AI не само отговаря, а изпълнява задачи и свързва различни системи.</p>
 
             <div class="tool-card">
-                <h4>Claude Code</h4>
-                <p>Агент, който разбира цяла кодова база, поправя грешки и стартира тестове самостоятелно. Използва се в терминал и среди за разработка.</p>
+                <h4><a href="https://www.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-studio" target="_blank" rel="noopener">Microsoft Copilot Studio</a></h4>
+                <p>Създаване на AI агенти, които могат да отговарят на въпроси и да изпълняват задачи в бизнес процеси.</p>
             </div>
 
             <div class="tool-card">
-                <h4>Cursor</h4>
-                <p>Редактор на код с вграден AI агент — пише, редактира и обяснява код директно в проекта.</p>
+                <h4><a href="https://zapier.com" target="_blank" rel="noopener">Zapier</a></h4>
+                <p>Автоматизиране на повтарящи се задачи между различни приложения.</p>
             </div>
-
 
             <div class="tool-card">
-                <h4>SAP Joule</h4>
-                <p>Бизнес AI асистент от САП.</p>
+                <h4><a href="https://www.make.com" target="_blank" rel="noopener">Make</a></h4>
+                <p>Изграждане на автоматизирани процеси между приложения, включително с AI.</p>
             </div>
 
+            <div class="tool-card">
+                <h4><a href="https://www.sap.com/products/artificial-intelligence/ai-assistant.html" target="_blank" rel="noopener">SAP Joule</a></h4>
+                <p>AI асистент в SAP бизнес екосистемата, включително за корпоративни процеси.</p>
+            </div>
         </div>
 
         <!-- Slide — Преход: защо Amazon изхвърли инструмента (от изданието 2026) -->
@@ -626,7 +933,7 @@
         <div class="slide">
             <h2>Практическа част</h2>
 
-            <h3>Prompt за генериране на обява:</h3>
+            <h3>Генериране на обява:</h3>
             <div class="code-box">
 "Създай професионална и ангажираща обява за работа за позиция
 „Мениджър Човешки Ресурси" в SoftwareBG, голяма софтуерна компания.
@@ -643,13 +950,82 @@
             <div class="code-box">
 "Description of a topic..."
             </div>
+        </div>
+
+        <!-- Slide — Практическа част: собствен AI HR инструмент -->
+        <div class="slide">
+            <h2>Практическа част</h2>
 
             <h3>Създаване на собствен уебсайт:</h3>
-            <div class="code-box">
-"Създай едностраничен уебсайт за представяне на отдел „Човешки ресурси"
-на SoftwareBG с кратко описание, свободни позиции и форма за контакт.
-Модерен, чист дизайн в синя цветова гама."
-            </div>
+            <div class="code-box prompt-full"># Създай собствен AI HR инструмент
+Искам да създадеш напълно работещо интерактивно HR приложение под формата на **AI-powered Claude Artifact**.
+
+### 1. Идея на приложението
+Създай приложение, наречено [ИМЕ НА ПРИЛОЖЕНИЕТО].
+
+То трябва да решава следния HR проблем:
+[ОПИШЕТЕ ПРОБЛЕМА].
+
+### 2. Целеви потребители
+Приложението ще бъде предназначено за:
+[СЛУЖИТЕЛИ / HR СПЕЦИАЛИСТИ / КАНДИДАТИ / МЕНИДЖЪРИ].
+
+### 3. Функционалности
+Приложението трябва да предлага следните възможности:
+
+- [ФУНКЦИОНАЛНОСТ 1]
+- [ФУНКЦИОНАЛНОСТ 2]
+- [ФУНКЦИОНАЛНОСТ 3]
+
+### 4. Истинска AI функционалност — задължително!
+Приложението трябва да използва реалния Claude AI чрез механизма за AI-powered Artifacts.
+
+Не създавай симулация на чатбот.
+Не използвай предварително зададени отговори.
+Не използвай hardcoded отговори за въпросите на потребителите.
+
+Всяко изпратено съобщение трябва да бъде обработено от AI и отговорът да бъде генериран динамично според въведената информация.
+
+### 5. Знания и контекст
+AI асистентът трябва да използва следната информация:
+[ДОБАВЕТЕ ПРИМЕРНИ HR ПРАВИЛА, ПРОЦЕДУРИ ИЛИ ДРУГИ ДАННИ].
+
+Ако отговорът не може да бъде намерен в предоставената информация, AI трябва да каже, че няма достатъчно информация, вместо да измисля правила.
+
+### 6. Поведение на AI
+AI трябва:
+
+- Да отговаря на български език.
+- Да бъде учтив и професионален.
+- Да обяснява отговорите си разбираемо.
+- Да задава уточняващи въпроси, когато е необходимо.
+- Да не измисля фирмени политики.
+- Да не взема самостоятелни решения за наемане или освобождаване на служители.
+
+### 7. Дизайн
+Създай модерен, професионален и лесен за използване интерфейс.
+Използвай подходящи цветове, бутони, икони и адаптивен дизайн за мобилни устройства.
+
+### 8. Обработка на грешки
+Добави:
+
+- Индикация, когато AI обработва заявка.
+- Съобщение при неуспешна заявка.
+- Проверка за празни съобщения.
+- Възможност за започване на нов разговор.
+
+### 9. Проверка на работоспособността
+След създаването на приложението:
+
+- Провери дали AI функционалността действително работи.
+- Изпрати няколко различни въпроса.
+- Увери се, че отговорите са динамични, а не предварително зададени.
+- Провери какво се случва, когато AI няма необходимата информация.
+
+### 10. Краен резултат
+Искам да получа работещо интерактивно AI приложение, което мога да демонстрирам пред други хора.
+
+**Важно:** Не създавай само визуален макет или статичен HTML прототип. Искам истинска AI функционалност чрез Claude Artifacts.</div>
         </div>
 
         <!-- Slide — Полезни ресурси (последен) -->
